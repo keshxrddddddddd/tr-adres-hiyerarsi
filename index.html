@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türkiye Adres ve Mahalle Hiyerarşisi Standartları (2027) | Teknik Rehber</title>
+  <meta name="description" content="2027 yılı Türkiye Ulusal Adres Veri Tabanı katmanları, il-ilçe-mahalle-CSBM kodlama kuralları ve yüksek ölçekli coğrafi indeksleme standartları.">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --ink: #132a24;
+      --muted: #4b655d;
+      --accent: #0d7a5f;
+      --accent-soft: #e4f3ee;
+      --border: #d5e2dd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    header {
+      background: #102a23;
+      color: #f4f7f6;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+    .subtitle {
+      color: #b7d4ca;
+      max-width: 68ch;
+      font-size: 1rem;
+    }
+    .layout {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    aside {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      position: sticky;
+      top: 1.5rem;
+    }
+    aside h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    aside nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    aside nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      display: block;
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+    }
+    aside nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+    }
+    section + section {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+    p { margin-bottom: 1rem; }
+    a { color: var(--accent); font-weight: 500; }
+    .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+    .tree-node {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem 0.95rem;
+      border-radius: 4px;
+    }
+    .tree-node strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+    .tree-node span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+    }
+    th {
+      background: #edf5f2;
+      font-weight: 600;
+    }
+    footer {
+      max-width: 1080px;
+      margin: 0 auto 2.5rem;
+      padding: 1rem 1.5rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="badge">Standart Belgesi · 2027</span>
+      <h1>Türkiye Adres ve Mahalle Hiyerarşisi Standartları (2027)</h1>
+      <p class="subtitle">Ulusal adres bileşenlerinin yapısal ağaç modeli, benzersiz tanımlayıcı kodlama kuralları ve dağıtık sorgu sistemleri için veri normalizasyon ilkeleri.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h2>İçindekiler</h2>
+      <nav aria-label="Bölüm Bağlantıları">
+        <ul>
+          <li><a href="#katman-modeli">1. Katman Modeli</a></li>
+          <li><a href="#kodlama-kurallari">2. Kodlama Kuralları</a></li>
+          <li><a href="#normalizasyon">3. Metin Normalizasyonu</a></li>
+          <li><a href="#sorgu-mimarisi">4. Sorgu Mimarisi</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <article>
+        <section id="katman-modeli">
+          <h2>1. Ulusal Adres Veri Tabanı Katman Modeli</h2>
+          <p>Türkiye genelinde adres verilerinin makine tarafından okunabilir biçimde işlenebilmesi, mekânsal bileşenlerin katı bir ağaç hiyerarşisi içinde tutulmasına dayanır. 2027 yılı veri standartları, idari sınır değişikliklerinden kaynaklanan yetim kayıtları önlemek amacıyla her katmanı değişmez birincil anahtarlarla ilişkilendirir.</p>
+          <div class="tree-grid">
+            <div class="tree-node">
+              <strong>Katman 1: İl</strong>
+              <span>81 il için 2 haneli plaka temelli ana kod.</span>
+            </div>
+            <div class="tree-node">
+              <strong>Katman 2: İlçe</strong>
+              <span>Mülki idare birimi, il anahtarına bağlı alt düğüm.</span>
+            </div>
+            <div class="tree-node">
+              <strong>Katman 3: Mahalle / Köy</strong>
+              <span>Belediye veya kırsal yerleşim birimi kodu.</span>
+            </div>
+            <div class="tree-node">
+              <strong>Katman 4: CSBM &amp; Bina</strong>
+              <span>Cadde, sokak, bulvar, meydan ve dış kapı numarası.</span>
+            </div>
+          </div>
+          <p>Güncel idari bölünüşle uyumlu yapısal kontrol süreçlerinde <a href="https://panelciler.xyz/adres-sorgu">adres sorgulama standartları</a> dikkate alınarak tekil bağımlılık doğrulaması yapılır.</p>
+        </section>
+
+        <section id="kodlama-kurallari">
+          <h2>2. Bileşen Kodlama ve Çakışma Önleme Kuralları</h2>
+          <p>Büyük ölçekli e-ticaret, lojistik ve kamu entegrasyonlarında serbest metin adres girişi yüksek hata oranına yol açar. Bunun yerine her bileşen sabit uzunluklu sayısal veya alfanümerik tanımlayıcılarla eşleştirilir ve sürüm geçmişi zaman damgasıyla saklanır.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Bileşen</th>
+                <th>Veri Tipi</th>
+                <th>Kardinalite</th>
+                <th>İndeks Stratejisi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>İl Kodu</td>
+                <td>CHAR(2)</td>
+                <td>81 Tekil Değer</td>
+                <td>B-Tree Kümeleme</td>
+              </tr>
+              <tr>
+                <td>İlçe Kodu</td>
+                <td>INT UNSIGNED</td>
+                <td>~973 Kayıt</td>
+                <td>Bileşik (İl, İlçe)</td>
+              </tr>
+              <tr>
+                <td>Mahalle Kodu</td>
+                <td>BIGINT</td>
+                <td>~50.000+ Kayıt</td>
+                <td>Önek + Hash</td>
+              </tr>
+              <tr>
+                <td>İç Kapı UAVT</td>
+                <td>CHAR(10)</td>
+                <td>Milyonlarca Birim</td>
+                <td>Bölümlü İndeks</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="normalizasyon">
+          <h2>3. Kısaltma ve Yazım Normalizasyonu</h2>
+          <p>Kullanıcı kaynaklı girdilerde "Mah.", "Mh.", "Sk.", "Cd." gibi kısaltmalar kanonik sözlük üzerinden tek biçime dönüştürülür. Aynı zamanda Türkçe aksanlı karakterlerin ve birleşik yazılan semt adlarının fonetik benzerlik katmanında eşlenmesi gerekir. Özellikle büyükşehir statüsüne geçtikten sonra köyden mahalleye dönüşen yerleşim birimlerinde eski ve yeni adların eş anlamlılık tablosunda tutulması veri kaybını önler.</p>
+          <p>Bina ve iç kapı düzeyinde ise blok ekleri ("A1", "A-1", "1. Blok") ayrıştırma motoru tarafından standart bir alt nesne olarak modellenir. Böylece kargo yönlendirme ve acil durum müdahale sistemleri aynı fiziksel noktaya farklı metin varyasyonlarıyla ulaşabilir.</p>
+        </section>
+
+        <section id="sorgu-mimarisi">
+          <h2>4. Yüksek Hızlı Sorgu ve Doğrulama Mimarisi</h2>
+          <p>Milisaniye altı yanıt süresi hedefleyen sistemlerde hiyerarşik ağaç bellek içi önbellekte tutulur. Üst katman kodları değişim sıklığı düşük olduğu için uzun süreli önbellek politikalarıyla dağıtılırken, yeni açılan imar adaları ve sokak kayıtları olay güdümlü senkronizasyon kanalları üzerinden sisteme aktarılır.</p>
+          <p>Uçtan uca <a href="https://panelciler.xyz/">veri doğrulama altyapısı</a> ile adres bileşenlerinin tutarlılığı gerçek zamanlı denetlenir; tarihsel değişimler ise salt eklenir günlüklerde korunur.</p>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <span>Teknik Dokümantasyon Serisi · 2027</span>
+    <span>Ek Okuma: <a href="https://dijitalverianalizi2026.hashnode.dev/">Dijital Veri Analizi Notları</a></span>
+  </footer>
+</body>
+</html>
